@@ -1,9 +1,15 @@
 import java.util.*;
 
 public class Dev {
+    private static int AUTO_INCREMENTO = 1;
+    private final int id;
     private String nome;
     private Set<Conteudo> conteudosInscritos = new LinkedHashSet<>();
     private Set<Conteudo> conteudosConcluidos = new LinkedHashSet<>();
+
+    public Dev() {
+        this.id = AUTO_INCREMENTO++;
+    }
 
     public void inscreverBootcamp(Bootcamp bootcamp) {
         this.conteudosInscritos.addAll(bootcamp.getConteudos());
@@ -31,6 +37,10 @@ public class Dev {
         return totalXP;
     }
 
+    public int getId() {
+        return id;
+    }
+
     public String getNome() {
         return nome;
     }
@@ -55,16 +65,28 @@ public class Dev {
         this.conteudosConcluidos = conteudosConcluidos;
     }
 
+    public void exibirCabecalhoDoDev() {
+        System.out.printf("%-4s | %s", getId(), getNome());
+    }
+
+    public void exibirPerfilDeDev() {
+        System.out.printf("%-4s | %s", getId(), getNome());
+        System.out.println("XP: " + calcularTotalXP());
+        System.out.println("Conteúdos concluídos:");
+        getConteudosConcluidos().forEach(Conteudo::exibirCabecalhoConteudo);
+        System.out.println("Conteúdos inscritos:");
+        getConteudosInscritos().forEach(Conteudo::exibirCabecalhoConteudo);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Dev dev = (Dev) o;
-        return Objects.equals(nome, dev.nome) && Objects.equals(conteudosInscritos, dev.conteudosInscritos) && Objects.equals(conteudosConcluidos, dev.conteudosConcluidos);
+        if (!(o instanceof Dev dev)) return false;
+        return id == dev.id;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nome, conteudosInscritos, conteudosConcluidos);
+        return Objects.hash(id);
     }
 }

@@ -20,4 +20,10 @@ public abstract class Conteudo {
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
+
+    public void exibirCabecalhoConteudo() {
+        System.out.println("Titulo: " + this.titulo);
+        System.out.println("Descricao: " + this.descricao);
+        System.out.println();
+    }
 }
